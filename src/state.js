@@ -1,0 +1,3 @@
+export const state={assets:[],layers:[{id:"layer-video",name:"Video 1",visible:true,locked:false},{id:"layer-overlay",name:"Overlay 1",visible:true,locked:false},{id:"layer-audio",name:"Audio 1",visible:true,locked:false}],clips:[],selectedClip:null,selectedLayer:"layer-video",zoom:1,playhead:0,duration:30,playing:false,filter:"none"};
+export const uid=()=>crypto.randomUUID();
+export const formatTime=t=>{t=Math.max(0,t||0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")+"."+String(Math.floor(t%1*100)).padStart(2,"0")};
