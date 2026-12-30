@@ -1,0 +1,26 @@
+{
+  "name": "clippa",
+  "version": "1.0.0",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/unit.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xlaysdev/clippa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xlaysdev/clippa/issues"
+  },
+  "homepage": "https://github.com/xlaysdev/clippa#readme",
+  "devDependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "mediabunny": "^1.66.8"
+  },
+  "private": true,
+  "type": "module"
+}
