@@ -1,26 +1,30 @@
 # Clippa
 
-Clippa is a browser-native video editor prototype built with plain HTML, CSS, and JavaScript.
+Clippa is a lightweight, browser-native video editor built with plain HTML, CSS, and JavaScript modules. There is no bundler or dependency install.
 
 ## Run
-Open `index.html` in a modern desktop browser. No build step or dependencies are required.
+Open `index.html` in a modern browser. If your browser blocks ES modules from local files, run a static server in the project folder (for example, `python -m http.server 8000`) and open `http://localhost:8000`.
 
-## Current prototype
+## Project structure
+- `index.html` — app shell only
+- `styles/app.css` — interface styling
+- `src/state.js` — editor state and shared helpers
+- `src/timeline.js` — layer/timeline rendering
+- `src/app.js` — editor interactions, preview, media import, and project I/O
+
+## Layer system
+- Create and rename independent layers
+- Reorder layers with up/down controls
+- Toggle layer visibility and lock state
+- Add imported media to the selected unlocked layer
+- Move clips between layers from the inspector
+- Delete a layer and its clips with confirmation
+
+## Current capabilities
 - Import local video, audio, and image files
-- Add imported media to a multi-lane timeline
-- Move clips and adjust start, duration, opacity, and track
-- Preview video and image clips
-- Add editable text overlays
-- Basic preview filter presets
-- Save and reopen a project metadata JSON file
-- Spacebar playback toggle and delete selected clip
+- Multi-layer timeline with clip positioning and duration/opacity controls
+- Video/image/text preview, simple preview filters, playback controls
+- Save and open project metadata as JSON
 
-## Important limitations
-This is the first foundation, not a finished professional NLE. Project JSON currently stores edit metadata, not copies of the imported media. Export rendering, audio mixing, keyframe automation, transitions, masks, and a frame-accurate compositing engine are not implemented yet. Browser export should be added using a dedicated render pipeline (for example WebCodecs where supported, with a MediaRecorder fallback) and explicit audio/video compositing.
-
-## Planned milestones
-1. Stable media bin, timeline selection, snapping, trimming, splitting, and multi-clip playback.
-2. Audio waveform, volume automation, transitions, and keyframe curves.
-3. Effects stack, color controls, masks, and blend modes.
-4. Project relinking and robust autosave.
-5. Actual MP4/WebM export with quality, resolution, and frame-rate controls.
+## Known limitations
+This is an actively developed editor foundation, not yet a CapCut/After Effects replacement. Project JSON stores edit metadata, not media bytes; re-import original media after opening a project. Preview compositing is currently basic, audio mixing/waveforms, keyframes, transitions, masks, precise trimming/splitting, and real MP4/WebM rendering are not implemented yet.
